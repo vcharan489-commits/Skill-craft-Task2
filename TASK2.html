@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.container{
+background:rgba(0,0,0,0.4);
+padding:40px;
+border-radius:15px;
+text-align:center;
+width:350px;
+}
+
+#display{
+font-size:40px;
+margin-bottom:20px;
+}
+
+button{
+padding:10px 18px;
+margin:5px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.start{background:#2ecc71;color:white;}
+.pause{background:#f39c12;color:white;}
+.reset{background:#e74c3c;color:white;}
+.lap{background:#3498db;color:white;}
+
+#laps{
+margin-top:20px;
+max-height:150px;
+overflow:auto;
+text-align:left;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Stopwatch</h1>
+
+<div id="display">00:00:00:00</div>
+
+<button class="start" onclick="start()">Start</button>
+<button class="pause" onclick="pause()">Pause</button>
+<button class="reset" onclick="reset()">Reset</button>
+<button class="lap" onclick="lap()">Lap</button>
+
+<ul id="laps"></ul>
+
+</div>
+
+<script>
+
+let startTime = 0;
+let elapsedTime = 0;
+let timerInterval;
+let running = false;
+
+function timeToString(time){
+
+let hrs = Math.floor(time / 3600000);
+let mins = Math.floor((time % 3600000) / 60000);
+let secs = Math.floor((time % 60000) / 1000);
+let ms = Math.floor((time % 1000) / 10);
+
+hrs = hrs.toString().padStart(2,"0");
+mins = mins.toString().padStart(2,"0");
+secs = secs.toString().padStart(2,"0");
+ms = ms.toString().padStart(2,"0");
+
+return ${hrs}:${mins}:${secs}:${ms};
+
+}
+
+function updateTime(){
+
+elapsedTime = Date.now() - startTime;
+document.getElementById("display").innerText = timeToString(elapsedTime);
+
+}
+
+function start(){
+
+if(!running){
+
+running = true;
+startTime = Date.now() - elapsedTime;
+timerInterval = setInterval(updateTime,10);
+
+}
+
+}
+
+function pause(){
+
+if(running){
+
+running = false;
+clearInterval(timerInterval);
+
+}
+
+}
+
+function reset(){
+
+running = false;
+clearInterval(timerInterval);
+elapsedTime = 0;
+
+document.getElementById("display").innerText="00:00:00:00";
+document.getElementById("laps").innerHTML="";
+
+}
+
+function lap(){
+
+if(running){
+
+let lapTime = document.getElementById("display").innerText;
+
+let li = document.createElement("li");
+li.innerText = "Lap: " + lapTime;
+
+document.getElementById("laps").appendChild(li);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
